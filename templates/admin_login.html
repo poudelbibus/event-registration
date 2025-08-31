@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Login{% endblock %}
+
+{% block content %}
+<div class="auth-form">
+    <div class="form-header">
+        <h1>Admin Login</h1>
+        <p>Login to manage your events</p>
+    </div>
+
+    <form method="POST" class="form">
+        <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" required 
+                   placeholder="Enter your email address">
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password *</label>
+            <input type="password" id="password" name="password" required 
+                   placeholder="Enter your password">
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-large">Login</button>
+        </div>
+
+        <div class="form-footer">
+            <p>Don't have an account? <a href="{{ url_for('admin_register') }}">Register here</a></p>
+        </div>
+    </form>
+</div>
+{% endblock %}

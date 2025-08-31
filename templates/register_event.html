@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Register for {{ event.name }}{% endblock %}
+
+{% block content %}
+<div class="registration-form">
+    <div class="form-header">
+        <a href="{{ url_for('event_detail', event_id=event.id) }}" class="back-link">← Back to Event</a>
+        <h1>Register for Event</h1>
+    </div>
+
+    <div class="event-summary">
+        <h2>{{ event.name }}</h2>
+        <p><strong>Location:</strong> {{ event.location }}</p>
+        <p><strong>Price:</strong> ${{ "%.2f"|format(event.price) }}</p>
+    </div>
+
+    <form method="POST" class="form">
+        <div class="form-group">
+            <label for="full_name">Full Name *</label>
+            <input type="text" id="full_name" name="full_name" required 
+                   placeholder="Enter your full name">
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" required 
+                   placeholder="Enter your email address">
+        </div>
+
+        <div class="form-group">
+            <label for="phone">Phone Number *</label>
+            <input type="tel" id="phone" name="phone" required 
+                   placeholder="Enter your phone number">
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-success btn-large">Complete Registration</button>
+            <a href="{{ url_for('event_detail', event_id=event.id) }}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

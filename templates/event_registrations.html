@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Registrations - {{ event.name }}{% endblock %}
+
+{% block content %}
+<div class="registrations-page">
+    <div class="page-header">
+        <a href="{{ url_for('admin_dashboard') }}" class="back-link">← Back to Dashboard</a>
+        <h1>Registrations for {{ event.name }}</h1>
+        <p><strong>Total:</strong> {{ registrations|length }}</p>
+    </div>
+
+    {% if registrations %}
+        <div class="events-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Full Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Registered At</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for reg in registrations %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td>{{ reg.full_name }}</td>
+                            <td><a href="mailto:{{ reg.email }}">{{ reg.email }}</a></td>
+                            <td><a href="tel:{{ reg.phone }}">{{ reg.phone }}</a></td>
+                            <td>{{ reg.created_at.strftime('%Y-%m-%d %H:%M') if reg.created_at else 'N/A' }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="no-events">
+            <p>No registrations yet.</p>
+        </div>
+    {% endif %}
+
+    <div class="page-actions">
+        <a href="{{ url_for('event_detail', event_id=event.id) }}" class="btn btn-primary">View Public Event Page</a>
+        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}
+
+

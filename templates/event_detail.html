@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}{{ event.name }} - Event Details{% endblock %}
+
+{% block content %}
+<div class="event-detail">
+    <div class="event-detail-header">
+        <a href="{{ url_for('index') }}" class="back-link">← Back to Events</a>
+        <h1>{{ event.name }}</h1>
+    </div>
+
+    <div class="event-detail-content">
+        <div class="event-detail-image">
+            {% if event.image_url %}
+                {% if event.image_url.startswith('uploads/') %}
+                    <img src="{{ url_for('static', filename=event.image_url) }}" alt="{{ event.name }}" class="detail-image">
+                {% else %}
+                    <img src="{{ event.image_url }}" alt="{{ event.name }}" class="detail-image">
+                {% endif %}
+            {% else %}
+                <div class="detail-image-placeholder">No Image Available</div>
+            {% endif %}
+        </div>
+
+        <div class="event-detail-info">
+            <div class="info-item">
+                <strong>Location:</strong>
+                <span>📍 {{ event.location }}</span>
+            </div>
+            
+            <div class="info-item">
+                <strong>Price:</strong>
+                <span>💰 ${{ "%.2f"|format(event.price) }}</span>
+            </div>
+            
+            <div class="info-item">
+                <strong>Description:</strong>
+                <p class="event-description-full">{{ event.description or 'No description available.' }}</p>
+            </div>
+
+            <div class="event-actions">
+                <a href="{{ url_for('register_event', event_id=event.id) }}" class="btn btn-success btn-large">Register for this Event</a>
+                <a href="{{ url_for('index') }}" class="btn btn-secondary">Back to All Events</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
